@@ -1,4 +1,3 @@
-הנה גרסת `README.md` נקייה ומוכנה להעתקה והדבקה ישירות ל-GitHub, המבוססת בדיוק על הטקסט שלך עם הפקודות והתמונות (`betercap-spoof 1` עד `betercap-spoof 7`) משובצות במקומות המתאימים:
 
 ```markdown
 # מדריך: ביצוע מתקפת ARP Spoofing באמצעות BetterCap
@@ -32,6 +31,7 @@ help arp.spoof
 ---
 
 ## 2. הגדרת הפרמטרים: מצב דו-כיווני (`fullduplex`) וכתובת היעד (`targets`)
+<img width="1339" height="604" alt="image" src="https://github.com/user-attachments/assets/794484b4-2afe-4712-9e24-8d4ee3f4f4c9" />
 
 תחת הסעיף **Parameters** מוצגים שמות האפשרויות שניתן לשנות, תיאור הפעולה של כל אפשרות, וערך ברירת המחדל שלה. השיטה לשינוי ערך של פרמטר ב-BetterCap אחידה לכל המודולים:
 
@@ -41,6 +41,7 @@ set <שם_האפשרות> <ערך>
 ```
 
 ### שלב א': הפעלת מצב דו-כיווני (`arp.spoof.fullduplex`)
+<img width="1266" height="70" alt="image" src="https://github.com/user-attachments/assets/00f46b03-2cd7-4a96-898d-2adfa8fa1595" />
 
 * **מה עושה הפרמטר:** כאשר מוגדר כ-`true`, הכלי מבצע התחזות הן מול הנתב (Gateway) והן מול מחשב היעד — בדומה להרצת `arpspoof` בשני כיוונים במקביל. כך שני הצדדים שולחים את התעבורה דרכינו.
 * **ברירת המחדל (`false`):** מבצעת התחזות מול מחשב היעד בלבד. מצב זה שימושי אם לנתב יש הגנות ייעודיות נגד ARP Spoofing, אך הוא מגביל אותנו בהמשך כי התגובות מהנתב ליעד עוברות ישירות ולא דרכינו (ולכן לא נוכל להזריק תוכן לתגובות).
@@ -55,6 +56,7 @@ set arp.spoof.fullduplex true
 אם לא מופיעה הודעת שגיאה — הפקודה בוצעה בהצלחה.
 
 ### שלב ב': הגדרת מחשב היעד (`arp.spoof.targets`)
+<img width="1248" height="162" alt="image" src="https://github.com/user-attachments/assets/b1ea01da-f5fc-4f9a-b444-5207af9334e1" />
 
 * **מה עושה הפרמטר:** מגדיר את כתובות ה-IP (או כתובות MAC / טווחים) שעליהן תרוץ ההתקפה. ניתן להפריד בין כמה יעדים באמצעות פסיק.
 * **בחירת היעד:** מתוך מיפוי הרשת שביצענו קודם (`net.show` או כלים כמו `netdiscover`), זיהינו שמכונת ה-Windows הווירטואלית נמצאת בכתובת `192.168.86.133` (בדוגמה שבשיעור המקורי: `10.0.2.7`).
@@ -84,6 +86,8 @@ BetterCap תציג הודעה שהמודול הופעל (`arp spoofer started`),
 ---
 
 ## 4. אימות הצלחת המתקפה במכונת היעד (Windows)
+<img width="903" height="487" alt="image" src="https://github.com/user-attachments/assets/502df825-2cb9-433f-a326-0aaf66b51796" />
+<img width="684" height="225" alt="image" src="https://github.com/user-attachments/assets/64119370-0ef0-4617-967e-3b36b8cb053b" />
 
 כעת נבדוק במכונת ה-Windows (`192.168.86.133`) את טבלת ה-ARP באמצעות הפקודה:
 
